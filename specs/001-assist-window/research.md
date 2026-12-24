@@ -1,0 +1,5 @@
+# Выбор технологий
+- Выбран WPF на установленном .NET 8. Окно и сочетание клавиш работают по событиям, без постоянно активного браузера.
+- [PrintWindow](https://learn.microsoft.com/windows/win32/api/winuser/nf-winuser-printwindow) в рабочем потоке вместо снимка всего рабочего стола. [Windows OCR](https://learn.microsoft.com/uwp/api/windows.media.ocr) работает на локальных языковых пакетах. Для EXE без MSIX поддержка не гарантирована, проверяем распознавание на тестовом окне и оставляем ввод текста.
+- [Ollama](https://docs.ollama.com/api/chat) поддерживает выгрузку при keep_alive=0. [Qwen 3.5 0.8B](https://ollama.com/library/qwen3.5:0.8b) занимает 1,2 ГБ на диске, поэтому по умолчанию используем правила. На внешний сервер передаём только текст через [Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create/). Режимы разделены, ключи нельзя переиспользовать между получателями.
+- Для передачи результата используем явное копирование, без управления вводом в других приложениях.

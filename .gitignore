@@ -1,0 +1,16 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.log
+.env*
+__pycache__/
+*.pyc
+*.tmp
+*.key
+*.pfx
+.DS_Store
+Thumbs.db
+*.local.json
+publish/

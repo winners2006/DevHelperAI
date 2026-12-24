@@ -1,0 +1,46 @@
+<Window x:Class="DeskGuide.BatchDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="{DynamicResource Ui.DeskGuideProjectChanges}" Width="1020" Height="710" MinWidth="844" MinHeight="570" Background="#F7F8FD" Foreground="#1A2039" FontSize="14" WindowStartupLocation="CenterOwner">
+ <DockPanel Margin="20">
+  <DockPanel DockPanel.Dock="Top" Margin="0,0,0,14">
+   <Button Name="CloseBatch" DockPanel.Dock="Right" Content="{DynamicResource Ui.Close}" Click="Exit" Margin="8,0,0,0"/>
+   <Button Name="UndoModules" DockPanel.Dock="Right" Content="{DynamicResource Ui.HistoryAndRollback}" Click="OpenHistory" Visibility="Collapsed"/>
+   <Button Name="TestClient" DockPanel.Dock="Right" Style="{DynamicResource Primary}" Content="{DynamicResource Ui.TestIn1C}" Margin="0,0,8,0" Click="OpenTrial" Visibility="Collapsed"/>
+   <Button Name="Single" DockPanel.Dock="Right" Content="{DynamicResource Ui.MainFile}" Click="OpenSingle" ToolTip="{DynamicResource Ui.OpenTheMatchInTheSingle}"/>
+   <TextBlock Name="BatchHeading" Style="{DynamicResource Title}" Text="{DynamicResource Ui.ProjectChanges}" VerticalAlignment="Center"/>
+  </DockPanel>
+  <Border DockPanel.Dock="Top" Background="#ECEBFF" CornerRadius="8" Padding="12,9">
+   <TextBlock Name="Summary" MaxHeight="60" TextTrimming="CharacterEllipsis" Foreground="#403592"/>
+  </Border>
+  <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+   <Button Name="Transfer" DockPanel.Dock="Right" Style="{DynamicResource Primary}" Click="Apply" Content="{DynamicResource Ui.TransferToRDP}" Margin="8,0,0,0"/>
+   <Button Name="Generate" DockPanel.Dock="Right" Click="Suggest" Content="{DynamicResource Ui.SuggestWithAI}" Margin="8,0,0,0"/>
+   <TextBlock Name="Info" VerticalAlignment="Center" Foreground="#515974"/>
+  </DockPanel>
+  <Grid Margin="0,12,0,0" Name="Review">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="0.36*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="0.64*"/></Grid.ColumnDefinitions>
+   <Border Style="{DynamicResource Card}" Padding="14">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Name="Count" FontWeight="SemiBold" FontSize="16"/>
+     <TextBlock Name="PickerHint" DockPanel.Dock="Top" Style="{DynamicResource Hint}" Text="{DynamicResource Ui.SelectFilesForAIAndTransfer}"/>
+     <UniformGrid Columns="2" DockPanel.Dock="Bottom" Margin="0,10,0,0">
+      <Button Name="All" Content="{DynamicResource Ui.SelectAll}" Click="Choose" Padding="6,7"/>
+      <Button Content="{DynamicResource Ui.Clear119}" Click="Choose" Margin="5,0,0,0" Padding="6,7"/>
+     </UniformGrid>
+     <ListBox Name="Files" BorderThickness="0" SelectionChanged="ShowFile" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch"/>
+    </DockPanel>
+   </Border>
+   <Border Grid.Column="2" Style="{DynamicResource Card}" Padding="14">
+    <DockPanel>
+     <TextBlock DockPanel.Dock="Top" Name="PathLabel" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" Margin="0,0,0,10"/>
+     <TextBlock Name="PackageHint" DockPanel.Dock="Bottom" Style="{DynamicResource Hint}" Margin="0,8,0,0" Text="{DynamicResource Ui.ReviewTheBatchTabEditsAre}"/>
+     <TabControl Name="Pages" Background="Transparent" BorderThickness="0" Padding="0">
+      <TabItem Header="{DynamicResource Ui.Edit}"><TextBox Name="Proposed" AcceptsReturn="True" AcceptsTab="True" TextChanged="Changed" FontFamily="Consolas" TextWrapping="NoWrap" HorizontalScrollBarVisibility="Auto" Margin="0" Background="#F7F8FD"/></TabItem>
+      <TabItem Header="{DynamicResource Ui.Original}"><TextBox Name="Original" IsReadOnly="True" FontFamily="Consolas" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" Margin="0"/></TabItem>
+      <TabItem Name="Package" Header="{DynamicResource Ui.Batch}"><TextBox Name="Changes" IsReadOnly="True" FontFamily="Consolas" Margin="0" Background="#F7F8FD"/></TabItem>
+      <TabItem Name="Overview" Header="{DynamicResource Ui.Overview}"><TextBox Name="Report" IsReadOnly="True" Margin="0"/></TabItem>
+     </TabControl>
+    </DockPanel>
+   </Border>
+  </Grid>
+ </DockPanel>
+</Window>

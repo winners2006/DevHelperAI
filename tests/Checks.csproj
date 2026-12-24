@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../src/DeskGuide.csproj" /></ItemGroup>
+  <ItemGroup><Compile Remove="ProcessorChecks.cs;ReportChecks.cs;ProgrammingChecks.cs" /></ItemGroup>
+</Project>

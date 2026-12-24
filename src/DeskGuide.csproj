@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <SelfContained>false</SelfContained>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+  </PropertyGroup>
+  <ItemGroup><InternalsVisibleTo Include="Checks" /></ItemGroup>
+  <ItemGroup><Compile Remove="OneC.cs;OneCView.cs;ReportProject.cs" /></ItemGroup>
+  <ItemGroup>
+    <Content Include="Native/DeskGuideSyntax.dll" Link="DeskGuideSyntax.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Native/NOTICE.txt" LogicalName="DeskGuide.Notice" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Speech" Version="8.0.0" />
+    <PackageReference Include="NAudio.WinMM" Version="2.2.1" />
+    <PackageReference Include="Whisper.net" Version="1.9.1" />
+    <PackageReference Include="Whisper.net.Runtime" Version="1.9.1" GeneratePathProperty="true" ExcludeAssets="all" />
+    <Content Include="$(PkgWhisper_net_Runtime)/build/win-x64/*.dll" Link="runtimes/win-x64/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Voice/NOTICE.txt" LogicalName="DeskGuide.VoiceNotice" />
+    <EmbeddedResource Include="Voice/ggml-base-q5_1.bin" LogicalName="DeskGuide.VoiceModel" />
+  </ItemGroup>
+</Project>
